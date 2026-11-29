@@ -40,5 +40,5 @@ gem "nokogiri", "~> 1.19.4"
 
 gem "i18n", "~> 1.12"
 gem "minitest", "~> 5.18"
-gem "activesupport", "~> 7.2"
+gem "activesupport", ">= 8.0.5.2"
 gem "addressable", ">= 2.9.1"
