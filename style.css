@@ -1,0 +1,73 @@
+/* One stylesheet, no frameworks; fonts and styling load from this site only. */
+
+/* Roboto Condensed, saved in fonts/ (one variable file covers regular to bold) */
+@font-face {
+  font-family: "Roboto Condensed";
+  src: url("fonts/roboto-condensed.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Roboto Condensed";
+  src: url("fonts/roboto-condensed-italic.woff2") format("woff2");
+  font-weight: 100 900; font-style: italic; font-display: swap;
+}
+
+:root {
+  --bg: #f2efed;
+  --text: #1c1c1c;
+  --muted: #555;
+  --accent: #2a6e7c;
+  --rule: 2.5px solid #1c1c1c;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  max-width: 37rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 2rem;
+  font-family: "Roboto Condensed", "Arial Narrow", sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 10%; }
+
+h1 { font-size: 1.8rem; margin: 0 0 .5rem; }
+h2 { font-size: 1.4rem; margin: 3rem 0 .5rem; padding-bottom: .2rem; border-bottom: var(--rule); }
+
+/* Header: name on the left, photo top right; photo on top on mobile */
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.75rem; }
+.photo { width: 126px; height: auto; border-radius: 12px; flex-shrink: 0; }
+.role { margin: 0 0 .5rem; }
+.links { margin: 0 0 .5rem; }
+
+/* Research and teaching lists */
+.papers, .teaching { list-style: none; padding: 0; margin: 0 0 2rem; }
+.papers .title, .teaching .title { display: block; font-weight: 700; margin: 0 0 .3rem; }
+.papers .group, .teaching .group { display: block; font-size: 1.1rem; margin: 2rem 0 .3rem; color: var(--muted); font-weight: 600; }
+.papers .meta, .teaching .meta { display: block; color: var(--muted); margin: 0 0 .3rem; }
+
+/* Abstract / Course description: a native show/hide toggle, no JavaScript. The toggle stays on the links line; the text opens below it. */
+details, details summary { display: inline; }
+details summary { cursor: pointer; list-style: none; color: var(--accent); }
+details summary:hover { text-decoration: underline; text-underline-offset: 10%; }
+details summary::-webkit-details-marker { display: none; }
+details p { font-size: 1rem; margin: .9rem 0; padding-left: .9rem; border-left: 2.5px solid var(--text); }
+
+footer {
+  margin-top: 3rem; padding-top: .6rem; border-top: var(--rule);
+  color: var(--muted); font-size: 1rem;
+}
+
+/* Phones */
+@media (max-width: 560px) {
+  body { padding-top: 1.5rem; font-size: 1.05rem; }
+  .top { flex-direction: column-reverse; align-items: center; text-align: center; gap: 1rem; }
+  .photo { width: 110px; }
+}
